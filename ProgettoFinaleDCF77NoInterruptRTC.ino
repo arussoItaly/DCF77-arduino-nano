@@ -109,9 +109,7 @@ void setup() {
   pinMode(PIN_DCF, INPUT);
 
   if (blinkLedSyncDCF) pinMode(LED_DCF, OUTPUT);
-
-  if (PON > 0) pinMode(PON, OUTPUT);
-
+  
   Wire.begin();
   Wire.setClock(400000);
 
@@ -639,14 +637,21 @@ void accendiRicevitore()
   indiceBit = 0;
   nuovoMinuto = false;
 
-  if (PON > 0) digitalWrite(PON, LOW);
+  if (PON > 0)
+  {  
+   pinMode(PON, OUTPUT);
+   digitalWrite(PON, LOW);
+  }  
+
   startDCF = millis();
+  
   ricevitoreAttivo = true;
 }
 
 void spegniRicevitore()
 {
-  if (PON > 0) digitalWrite(PON, HIGH); //standby ricevitore
+  if (PON > 0) pinMode(PON, INPUT);
+  
   ricevitoreAttivo = false;
   startDCF = 0;
   if (blinkLedSyncDCF) digitalWrite(LED_DCF, LOW);
