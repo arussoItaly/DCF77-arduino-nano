@@ -1,12 +1,12 @@
 ## DCF77-arduino-nano
-# Ricevitore DCF77 completo per Arduino nano #
+# Ricevitore DCF77 completo per Arduino Nano #
 
 <img width="300" height="225" alt="Risultato finale" src="images/RisultatoFinale.png" />
 
 <img width="400" height="278" alt="Dettaglio del risultato finale" src="images/DettaglioRisultatoFinale.png" />
 
 ### Componenti:
-  - Arduino nano
+  - Arduino Nano
   - Modulo ricevitore DCF77 RC8000
   - Schermo OLED da 0.96 pollici SSD1306
 
@@ -30,7 +30,7 @@ Arduino Nano
   ```
 
 
-  - (*opzionale ma consigliato*) RTC per mantenere l'ora corretta quando non è ricevuto il segnale di DCF77, in quanto il clock interno dell'Arduino nano perde normalmente circa 6 secondi ogni 15 minuti.
+  - (*opzionale ma consigliato*) RTC per mantenere l'ora corretta quando non è ricevuto il segnale di DCF77, in quanto il clock interno dell'Arduino Nano perde normalmente circa 6 secondi ogni 15 minuti.
   
     - integrato RTC DS1302
     - quarzo da 32768
@@ -57,7 +57,7 @@ Esistono anche dei moduli RTC completi basati sul DC1302 che prevedono anche una
 
 Nel codice è presente una sezione di configurazioni in modo da cambiare il comportamento e disabilitare/abilitare RTC, resistenza, led, ecc.
 
-### Collegamenti con Arduino nano
+### Collegamenti con Arduino Nano
 
 #### Modulo DCF77 
   - GND => GND Arduino
@@ -98,7 +98,7 @@ Nel codice è presente una sezione di configurazioni in modo da cambiare il comp
 
 ### Consigli e note
 
-Se si alimenta l'Arduino nano con un alimentatore per evitare disturbi è consigliato mettere lungo il cavetto di alimentazione una ferrite.
+Se si alimenta l'Arduino Nano con un alimentatore per evitare disturbi è consigliato mettere lungo il cavetto di alimentazione una ferrite.
 
 <img width="80" height="139" alt="Ferrite antidisturbo posta sul cavo" src="images/FerriteAntidisturbo.png" />
 
@@ -114,7 +114,7 @@ L'antenna in ferrite del modulo RC8000 è direzionale e va orientata correttamen
 
 Io ho comprato il progetto di stampa 3D di questa scatola (costa pochi euro):
 
-[Universal ESP32/Arduino nano holder with display OLED 0.96"](https://cults3d.com/en/3d-model/gadget/universal-esp32-arduino-nano-holder-with-display-oled-0-96)
+[Universal ESP32/Arduino Nano holder with display OLED 0.96"](https://cults3d.com/en/3d-model/gadget/universal-esp32-arduino-nano-holder-with-display-oled-0-96)
 
 Per il led ed il bottone che sono opzionali ho praticato due buchi nella scatola, ed ho praticato un foro di uscita per i cavi di collegamento del modulo di ricezione del segnale di DCF77.
 
