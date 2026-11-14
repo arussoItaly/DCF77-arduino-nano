@@ -98,9 +98,9 @@ Nel codice è presente una sezione di configurazioni in modo da cambiare il comp
 
 ### Consigli e note
 
-Se si alimenta l'Arduino Nano con un alimentatore per evitare disturbi è consigliato mettere lungo il cavetto di alimentazione una ferrite.
+Se si alimenta l'Arduino Nano con un alimentatore per evitare disturbi è consigliato mettere lungo il cavetto di alimentazione una ferrite, altrimenti esistono anche cavi usb con la ferrite già integrata.
 
-<img width="80" height="139" alt="Ferrite antidisturbo posta sul cavo" src="images/FerriteAntidisturbo.png" />
+<img width="80" height="139" alt="Ferrite antidisturbo posta sul cavo" src="images/FerriteAntidisturbo.png" />    <img width="283" height="139" alt="Cavo con ferrite antidisturbo già pronto" src="images/CavoConFerrite.png" />
 
 Non mettere il modulo DCF77 vicino all'Arduino o allo schermo fanno interferenza, io ho messo il modulo con l'antenna ad almeno 10 cm di distanza dalla scatola con Arduino e OLED.
 
