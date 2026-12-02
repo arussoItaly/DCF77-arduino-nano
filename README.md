@@ -30,7 +30,7 @@ Arduino Nano
   ```
 
 
-  - (*opzionale ma consigliato*) RTC per mantenere l'ora corretta quando non è ricevuto il segnale di DCF77, in quanto il clock interno dell'Arduino Nano perde normalmente circa 6 secondi ogni 15 minuti.
+  - (*opzionale ma consigliato*) RTC per mantenere l'ora corretta quando non è ricevuto il segnale di DCF77, in quanto il clock interno dell'Arduino Nano può perdere fino 6 secondi ogni 15 minuti (dipende dal tipo di clone e dalla temperatura).
   
     - integrato RTC DS1302
     - quarzo da 32768
