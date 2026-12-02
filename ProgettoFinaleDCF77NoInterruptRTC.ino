@@ -19,11 +19,7 @@ uint8_t indiceBit = 0;
 
 uint8_t datiTempo[59];
 
-uint8_t oraDCF;
-uint8_t minutoDCF;
-uint8_t giornoDCF;
-uint8_t meseDCF;
-unsigned int annoDCF;
+tmElements_t lastSyncDateTime;
 
 uint8_t ora;
 uint8_t minuto;
@@ -57,7 +53,9 @@ const unsigned long bottone_debounce = 30;   // millisecondi
 
 static uint8_t ultimoSecondoMostrato = 255;
   
-//### Configurazioni
+// =====================================================================
+// CONFIGURAZIONI
+// =====================================================================
 #define RTC_ON 1 //usa oppure no l'RTC
 
 #define PIN_DCF 2
@@ -94,7 +92,8 @@ const int RTC_DAT = 5;
 const int RTC_CLK = 4;
 const int RTC_RST = 6;
 
-//###
+const uint8_t  SHIFT_CET = 0; //differenza di ore tra CET e ora locale
+// =====================================================================
 
 #if RTC_ON
   #include <ThreeWire.h>
@@ -130,12 +129,8 @@ void setup() {
   display.println("DCF77");
 
   display.display();
-
-  oraDCF = 0;
-  minutoDCF = 0;
-  giornoDCF = 0;
-  meseDCF = 0;
-  annoDCF = 0;
+  
+  lastSyncDateTime = {0};
 
 #if RTC_ON
   Rtc.Begin();
@@ -420,16 +415,29 @@ bool rilevaNuovoMinuto(unsigned long durataLow) {
     if (datiTempo[19] > 0)
       msg[n++] = F("Secondo intercalare");
 
-    oraDCF = ora;
-    minutoDCF = minuto;
-    giornoDCF = giorno;
-    meseDCF = mese;
-    annoDCF = anno;
-
     setTime(ora, minuto, 0, giorno, mese, anno);
-    
+
+    if(SHIFT_CET != 0)
+    {
+      setTime(hour() + SHIFT_CET,
+        minute(),
+        0,
+        day(),
+        month(),
+        year());
+    }
+
+    breakTime(now(), lastSyncDateTime);
+
 #if RTC_ON
-    aggiornaRTC(giorno, mese, anno, ora, minuto, 0);
+    if(SHIFT_CET != 0)
+    {
+      aggiornaRTC(day(), month(), year(), hour(), minute(), 0);
+    }
+    else
+    {
+      aggiornaRTC(giorno, mese, anno, ora, minuto, 0);
+    }
 #endif
     
     timeAcquisizione = millis();
@@ -472,19 +480,19 @@ const __FlashStringHelper *mesi[] = {
 
   display.print(F("DCF "));
 
-  displayZero(oraDCF);
+  displayZero(lastSyncDateTime.Hour);
   display.print(F(":"));
 
-  displayZero(minutoDCF);
+  displayZero(lastSyncDateTime.Minute);
 
   if (mostraGiornoMeseAnnoSyncDCF)
   {
     display.print(F(" "));
-    displayZero(giornoDCF);
+    displayZero(lastSyncDateTime.Day);
     display.print(F("/"));
-    displayZero(meseDCF);
+    displayZero(lastSyncDateTime.Month);
     display.print(F("/"));
-    display.print(annoDCF);
+    display.print(lastSyncDateTime.Year);
   }
 
   display.println();
@@ -684,7 +692,7 @@ uint8_t sizeLen(uint8_t chars, uint8_t textSize)
     tm.Hour = dt.Hour();
     tm.Minute = dt.Minute();
     tm.Second = dt.Second();
-  
+      
     return makeTime(tm);
   }
 #endif
