@@ -1,0 +1,4 @@
+# Forza i file .ino (e gli eventuali file .cpp/.h del tuo sketch) a essere riconosciuti come Arduino
+*.ino linguist-language=Arduino
+*.cpp linguist-language=Arduino
+*.h linguist-language=Arduino
