@@ -95,6 +95,35 @@ const int RTC_RST = 6;
 const uint8_t  SHIFT_CET = 0; //differenza di ore tra CET e ora locale
 // =====================================================================
 
+const char m0[] PROGMEM = "Gennaio";
+const char m1[] PROGMEM = "Febbraio";
+const char m2[] PROGMEM = "Marzo";
+const char m3[] PROGMEM = "Aprile";
+const char m4[] PROGMEM = "Maggio";
+const char m5[] PROGMEM = "Giugno";
+const char m6[] PROGMEM = "Luglio";
+const char m7[] PROGMEM = "Agosto";
+const char m8[] PROGMEM = "Settembre";
+const char m9[] PROGMEM = "Ottobre";
+const char m10[] PROGMEM = "Novembre";
+const char m11[] PROGMEM = "Dicembre";
+
+const char *const mesiPROGMEM[] PROGMEM = {
+  m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11
+};
+
+const char g0[] PROGMEM = "Domenica";
+const char g1[] PROGMEM = "Luned\x8D";
+const char g2[] PROGMEM = "Marted\x8D";
+const char g3[] PROGMEM = "Mercoled\x8D";
+const char g4[] PROGMEM = "Gioved\x8D";
+const char g5[] PROGMEM = "Venerd\x8D";
+const char g6[] PROGMEM = "Sabato";
+
+const char *const giorniPROGMEM[] PROGMEM = {
+  g0, g1, g2, g3, g4, g5, g6
+};
+
 #if RTC_ON
   #include <ThreeWire.h>
   #include <RtcDS1302.h>
@@ -465,12 +494,6 @@ uint8_t checkParity(uint8_t a, uint8_t b)
 
 void visualizzaDati()
 {
-const __FlashStringHelper *mesi[] = {
-  F("Gennaio"), F("Febbraio"), F("Marzo"), F("Aprile"),
-  F("Maggio"), F("Giugno"), F("Luglio"), F("Agosto"),
-  F("Settembre"), F("Ottobre"), F("Novembre"), F("Dicembre")
-};
-
   uint8_t textSize = 1;
 
   if (year() == 1970) return;
@@ -492,7 +515,7 @@ const __FlashStringHelper *mesi[] = {
     display.print(F("/"));
     displayZero(lastSyncDateTime.Month);
     display.print(F("/"));
-    display.print(lastSyncDateTime.Year);
+    display.print(tmYearToCalendar(lastSyncDateTime.Year));
   }
 
   display.println();
@@ -513,7 +536,7 @@ const __FlashStringHelper *mesi[] = {
 #else
   time_t t = now();
 #endif
-  
+
   displayZero(hour(t));
   display.print(F(":"));
 
@@ -535,6 +558,8 @@ const __FlashStringHelper *mesi[] = {
 
   display.println();
 
+  const char *nomeMesePtr = (const char *)pgm_read_ptr(&mesiPROGMEM[month(t) - 1]);
+  
   //calcolo numero caratteri per centrare la scritta
   uint8_t numeroCaratteri = 2; //numero di spazi
 
@@ -544,7 +569,7 @@ const __FlashStringHelper *mesi[] = {
 
     if(day(t) >= 10) numeroCaratteri += 1;
     
-    numeroCaratteri += strlen_P((const char *)mesi[month() - 1]); //mese
+   numeroCaratteri += strlen_P(nomeMesePtr); //mese
   }
   else
   {
@@ -556,7 +581,7 @@ const __FlashStringHelper *mesi[] = {
   if(centraData)
   {
     //Per centrare la data
-    uint8_t y = display.getCursorY();
+    int16_t y = display.getCursorY();
     display.setCursor(sizeLen(numeroCaratteri, textSize), y);
   }
   
@@ -564,7 +589,7 @@ const __FlashStringHelper *mesi[] = {
   {
     display.print(day(t));
     display.print(F(" "));
-    display.print(mesi[month() - 1]);
+    display.print((const __FlashStringHelper *)nomeMesePtr);
     display.print(F(" "));
   }
   else
@@ -589,34 +614,29 @@ const __FlashStringHelper *mesi[] = {
   else
     display.print(F(" "));
 
-  displayGiornoSettimana();
+  displayGiornoSettimana(t);
 
   if (mostraInfoAggiuntive) displayInfo();
 
   display.display();
 }
 
-void displayGiornoSettimana()
+void displayGiornoSettimana(time_t t)
 {
-const __FlashStringHelper *giorni[] = {
-  F("Domenica"),
-  F("Luned\x8D"),
-  F("Marted\x8D"),
-  F("Mercoled\x8D"),
-  F("Gioved\x8D"),
-  F("Venerd\x8D"),
-  F("Sabato")
-};
+  uint8_t idx = weekday(t) - 1;
+  if (idx > 6) idx = 0;
+
+  const char *nomeGiornoPtr = (const char *)pgm_read_ptr(&giorniPROGMEM[idx]);
 
   if(centraGiornoSettimana)
   {
     //Per centrare il giorno della settimana
     int16_t y = display.getCursorY();
-    display.setCursor(sizeLen(strlen_P((const char *)giorni[weekday() - 1]) , 1), y);
+   display.setCursor(sizeLen(strlen_P(nomeGiornoPtr), 1), y);
   }
   
   //display.println();
-  display.println(giorni[weekday() - 1]);
+  display.println((const __FlashStringHelper *)nomeGiornoPtr);
 }
 
 void displayInfo()
@@ -665,9 +685,11 @@ void spegniRicevitore()
   if (blinkLedSyncDCF) digitalWrite(LED_DCF, LOW);
 }
 
-uint8_t sizeLen(uint8_t chars, uint8_t textSize)
+int16_t sizeLen(uint8_t chars, uint8_t textSize)
 {
-  return (SCREEN_WIDTH - (chars * 6 * textSize)) / 2; 
+  int16_t larghezzaTesto = (int16_t)chars * 6 * (int16_t)textSize;
+  int16_t x = ((int16_t)SCREEN_WIDTH - larghezzaTesto) / 2;
+  return (x < 0) ? 0 : x;
 }
 
 #if RTC_ON
