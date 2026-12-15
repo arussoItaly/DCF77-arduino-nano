@@ -125,6 +125,10 @@ Per centrare esattamente l'uscita USBC dell'Arduino con il foro della scatola ho
 <img width="300" height="185" alt="Montaggio dentro la scatola 1" src="images/Montaggio1.png" />
 <img width="229" height="185" alt="Montaggio dentro la scatola 2" src="images/Montaggio2.png" />
 
+Esiste anche una scatola alternativa che può essere acquistata su Ebay ([LCD OLED 0.96" Case Housing enclosure custodia Display Arduino Raspberry BOX](https://ebay.io/m/1QIHY1)) che per ospitare l'Arduino nano richiede delle piccole modifiche: si deve praticare un foro per l'alimentazione dell'Arduino e si deve limare leggermente l'interno della scatola dall'altro lato per poter inserire l'Arduino all'interno perché l'alloggiamento è leggermente troppo piccolo.
+
+<img width="300" height="190" alt="Altra scatola alternativa" src="images/ScatolaAlternativa.png" />
+
 ### Librerie esterne da installare
 Per compilare e utilizzare correttamente il progetto è necessario installare alcune librerie aggiuntive tramite Arduino IDE.
 
