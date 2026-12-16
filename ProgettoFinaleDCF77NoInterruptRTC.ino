@@ -596,7 +596,7 @@ void visualizzaDati()
   {
     displayZero(day(t));
     display.print(F("/"));
-    displayZero(month());
+    displayZero(month(t));
     display.print(F("/"));
   }
 
