@@ -92,7 +92,7 @@ const int RTC_DAT = 5;
 const int RTC_CLK = 4;
 const int RTC_RST = 6;
 
-const uint8_t  SHIFT_CET = 0; //differenza di ore tra CET e ora locale
+const int8_t SHIFT_CET = 0; //differenza di ore tra CET e ora locale
 // =====================================================================
 
 const char m0[] PROGMEM = "Gennaio";
