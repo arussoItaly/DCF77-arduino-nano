@@ -70,7 +70,7 @@ bool gestioneStandByRicevitore = false;
 const uint8_t numeroMinutiRefreshDCF = 60;
 
 bool mostraInfoAggiuntive = false;
-bool mostraFlagOraSolare = true;
+bool mostraFlagOraSolare = false;
 bool mostraGiornoMeseAnnoSyncDCF = false;
 bool mostraNomeMeseCorrente = true;
 
@@ -92,7 +92,7 @@ const int RTC_DAT = 5;
 const int RTC_CLK = 4;
 const int RTC_RST = 6;
 
-const int8_t SHIFT_CET = 0; //differenza di ore tra CET e ora locale
+const int8_t  SHIFT_CET = 0; //differenza di ore tra CET e ora locale
 // =====================================================================
 
 const char m0[] PROGMEM = "Gennaio";
@@ -136,7 +136,8 @@ void setup() {
 
   pinMode(PIN_DCF, INPUT);
 
-  if (blinkLedSyncDCF) pinMode(LED_DCF, OUTPUT);
+  pinMode(LED_DCF, OUTPUT);
+  digitalWrite(LED_DCF, LOW);   // spento fino a quando non parte il lampeggio
   
   Wire.begin();
   Wire.setClock(400000);
@@ -226,15 +227,7 @@ void loop() {
       if (segnaleDcf != segnalePresente)
         ultimoCambio = adesso;
 
-      if (blinkLedSyncDCF)
-      {
-        if (segnaleDcf > 0) {
-          digitalWrite(LED_DCF, HIGH);
-        }
-        else {
-          digitalWrite(LED_DCF, LOW);
-        }
-      }
+      if (blinkLedSyncDCF) digitalWrite(LED_DCF, segnaleDcf);
 
       // Fronte di salita
       if (segnaleDcf == HIGH && !segnalePresente) {
@@ -268,7 +261,6 @@ void loop() {
           giorno = 0;
           mese = 0;
           anno = 0;
-          oraSolare = false;
           memset(datiTempo, 0, sizeof(datiTempo));
         }
       }
@@ -548,7 +540,7 @@ void visualizzaDati()
   if (mostraFlagOraSolare && oraSolare)
   {
     display.setTextSize(1);
-    display.print(F(" *"));
+    display.println(F(" *"));
   }
 
   display.println();
@@ -682,7 +674,7 @@ void spegniRicevitore()
   
   ricevitoreAttivo = false;
   startDCF = 0;
-  if (blinkLedSyncDCF) digitalWrite(LED_DCF, LOW);
+  digitalWrite(LED_DCF, LOW);
 }
 
 int16_t sizeLen(uint8_t chars, uint8_t textSize)
